@@ -2,371 +2,718 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Little Forever ❤️</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4b172d">
+<title>For Iffu — Our Little Forever</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-:root {
-  --pink:#f8dce4;
-  --rose:#e9aebe;
-  --wine:#641f3c;
-  --gold:#d7b46a;
-  --cream:#fff8f2;
+<style>
+:root{
+ --wine:#4b172d;--wine2:#722c49;--rose:#a75c78;
+ --blush:#efd1d9;--pink:#f8e8e9;--cream:#fff9f0;
+ --gold:#d6b46c;--ink:#593747;--muted:#987181;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;
-  color:var(--wine);
-  background:linear-gradient(140deg,#fff5f5,#f6dce5,#fff0e8);
-  font-family:Montserrat,sans-serif;
-  overflow-x:hidden;
+ margin:0;color:var(--ink);font-family:Montserrat,sans-serif;
+ background:#f8e9e8;overflow-x:hidden;
 }
-button{font-family:inherit;cursor:pointer}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 #progress{
-  position:fixed;top:0;left:0;height:4px;width:0;
-  background:linear-gradient(90deg,#a33e64,var(--gold));
-  z-index:20;transition:width .5s;
+ position:fixed;top:0;left:0;height:3px;width:0;z-index:200;
+ background:linear-gradient(90deg,#d7b66f,#f8e7b5,#a75c78);
+ transition:width .6s;
 }
 #musicBtn{
-  position:fixed;right:16px;top:17px;z-index:30;
-  border:1px solid #d7b46a;background:#fff9f1dd;
-  color:#641f3c;border-radius:30px;padding:10px 15px;
+ position:fixed;right:15px;top:15px;z-index:150;
+ padding:11px 16px;border:1px solid #d6b46c99;
+ border-radius:30px;background:#fff9f0e8;color:var(--wine);
+ font-size:10px;letter-spacing:1px;backdrop-filter:blur(12px);
+ box-shadow:0 5px 20px #4b172d20;
 }
-.ambient{
-  position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;
+#ambient,#sparkles{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#ambient{z-index:0}#sparkles{z-index:2}
+.pet{
+ position:absolute;bottom:-40px;color:#bd758b;opacity:0;
+ animation:petalRise linear infinite;
 }
-.float{
-  position:absolute;bottom:-50px;opacity:0;
-  animation:rise linear infinite;
-  color:#c76a88;
+@keyframes petalRise{
+ 0%{transform:translateY(0) rotate(0) translateX(0);opacity:0}
+ 12%{opacity:.65}
+ 85%{opacity:.5}
+ 100%{transform:translateY(-110vh) rotate(420deg) translateX(45px);opacity:0}
 }
-@keyframes rise{
-  0%{transform:translateY(0) rotate(0);opacity:0}
-  15%{opacity:.6}
-  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+.twinkle{
+ position:absolute;width:4px;height:4px;border-radius:50%;
+ background:#e4c77e;box-shadow:0 0 12px 4px #e4c77e77;
+ animation:twinkle 1.8s ease-in-out infinite alternate;
 }
+@keyframes twinkle{to{opacity:.12;transform:scale(.3)}}
 .page{
-  display:none;position:relative;z-index:1;
-  min-height:100vh;padding:85px 20px 95px;
-  align-items:center;justify-content:center;
-  text-align:center;animation:pageIn .9s ease both;
+ min-height:100svh;display:none;position:relative;z-index:1;
+ padding:95px 20px 105px;text-align:center;
+ align-items:center;justify-content:center;
 }
-.page.active{display:flex}
+.page.active{display:flex;animation:pageIn .85s cubic-bezier(.2,.75,.2,1) both}
 @keyframes pageIn{
-  from{opacity:0;transform:translateY(25px)}
-  to{opacity:1;transform:translateY(0)}
+ from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(3px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 }
-.inner{width:min(850px,100%);margin:auto}
-.script{
-  font-family:"Great Vibes",cursive;
-  color:#a04465;font-size:clamp(42px,8vw,76px);
-  font-weight:400;margin:12px 0;
-}
-h1,h2{
-  font-family:"Cormorant Garamond",serif;
-  font-weight:500;line-height:1.12;
-}
-h1{font-size:clamp(42px,8vw,75px)}
-h2{font-size:clamp(34px,6vw,52px)}
-p{line-height:1.9;font-size:15px}
+.inner{width:min(900px,100%);margin:auto}
 .eyebrow{
-  letter-spacing:4px;text-transform:uppercase;
-  font-size:10px;color:#9c6175;
+ font-size:9px;letter-spacing:4px;text-transform:uppercase;
+ color:var(--muted);line-height:2;
 }
-.gold-line{
-  height:1px;width:90px;margin:22px auto;
-  background:var(--gold);
+.script{
+ font-family:"Great Vibes",cursive;color:var(--rose);
+ font-size:clamp(45px,8vw,82px);font-weight:400;
+ line-height:1.2;margin:12px 0;
 }
-.primary,.nav{
-  border:1px solid var(--gold);border-radius:40px;
-  padding:15px 25px;background:linear-gradient(120deg,#762746,#a94d6c);
-  color:white;letter-spacing:1.5px;font-size:11px;
-  box-shadow:0 8px 25px #7b30442b;
-  transition:.3s;
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1.08}
+h1{font-size:clamp(44px,8vw,83px);margin:15px 0}
+h2{font-size:clamp(35px,6vw,57px);margin:15px 0}
+p{font-size:14px;line-height:1.95;color:#765061}
+.gold-rule{
+ width:110px;height:1px;margin:23px auto;
+ background:linear-gradient(90deg,transparent,var(--gold),transparent);
 }
-.primary:hover,.nav:hover{transform:translateY(-4px);box-shadow:0 12px 30px #7b304455}
+.btn{
+ border:1px solid var(--gold);border-radius:40px;
+ padding:15px 26px;color:white;
+ background:linear-gradient(125deg,#53192f,#9b4b69);
+ letter-spacing:1.5px;font-size:10px;
+ box-shadow:0 8px 28px #4b172d30;
+ transition:transform .3s,box-shadow .3s;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 14px 32px #4b172d44}
+.btn:active{transform:scale(.97)}
+.paper{
+ background:
+  radial-gradient(ellipse at 0 0,#ead7c3 0,transparent 45%),
+  linear-gradient(135deg,#fffaf2,#fff7ed);
+ border:1px solid #ddc58f;
+ box-shadow:0 14px 40px #4b172d15;
+}
+.hero{
+ background:
+  radial-gradient(ellipse at 50% 10%,#a75c7845,transparent 45%),
+  radial-gradient(ellipse at 10% 90%,#d6b46c25,transparent 40%),
+  linear-gradient(140deg,#4b172d,#68243f 60%,#351322);
+ color:#fff7ed;
+}
+.hero .eyebrow,.hero p{color:#f1dce1}
+.hero .script{color:#e9c98b}
+.hero h1{color:#fff7ed}
+.hero .gold-rule{background:linear-gradient(90deg,transparent,#e4c783,transparent)}
+.hero-orbit{
+ width:185px;height:185px;margin:25px auto;
+ border:1px solid #e4c78388;border-radius:50%;
+ display:grid;place-items:center;position:relative;
+ box-shadow:0 0 55px #d6b46c22,inset 0 0 40px #e4c78312;
+}
+.hero-orbit:before,.hero-orbit:after{
+ content:"";position:absolute;border:1px solid #e4c78355;border-radius:50%;
+ animation:orbit 13s linear infinite;
+}
+.hero-orbit:before{inset:-13px}
+.hero-orbit:after{inset:13px;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.hero-heart{font-size:68px;color:#e9c98b;animation:heartBeat 1.8s infinite}
+@keyframes heartBeat{50%{transform:scale(1.18)}}
 .photo-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;margin:30px auto;max-width:650px;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:23px;max-width:700px;margin:34px auto;
 }
 .photo{
-  background:#fff9f2;padding:9px 9px 27px;
-  box-shadow:0 10px 28px #71364a22;
-  transform:rotate(var(--tilt));
-  transition:transform .5s,box-shadow .5s;
-  animation:photoIn .8s both;
+ position:relative;padding:10px 10px 30px;
+ background:#fffaf2;box-shadow:0 13px 30px #4b172d1e;
+ transform:rotate(var(--tilt,0deg));cursor:pointer;
+ transition:transform .4s,box-shadow .4s;
+ animation:photoIn .9s both;
 }
-.photo:hover{transform:rotate(0) scale(1.04);box-shadow:0 18px 35px #71364a35}
-.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo:nth-child(2){animation-delay:.13s}
+.photo:nth-child(3){animation-delay:.26s}
+.photo:nth-child(4){animation-delay:.39s}
 @keyframes photoIn{
-  from{opacity:0;transform:translateY(35px) rotate(0)}
-  to{opacity:1;transform:translateY(0) rotate(var(--tilt))}
+ from{opacity:0;transform:translateY(35px) rotate(0)}
+ to{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg))}
 }
-.photo:nth-child(2){animation-delay:.15s}
-.photo:nth-child(3){animation-delay:.3s}
-.photo:nth-child(4){animation-delay:.45s}
-.photo span{display:block;margin-top:10px;font-family:"Great Vibes";font-size:22px}
+.photo:hover{transform:rotate(0) translateY(-7px) scale(1.025);box-shadow:0 20px 40px #4b172d38}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo span{
+ display:block;margin-top:12px;font-family:"Great Vibes",cursive;
+ font-size:23px;color:var(--wine2);
+}
+.photo:after{
+ content:"♡";position:absolute;top:12px;right:14px;
+ color:white;font-size:22px;text-shadow:0 2px 6px #0008;
+}
 .note{
-  max-width:650px;margin:22px auto;padding:25px;
-  background:#fff9f2b8;border:1px solid #dfc58f;
-  box-shadow:0 12px 35px #8a40501a;
-  border-radius:4px;
+ max-width:650px;margin:25px auto;padding:26px;
+ background:#fffaf0c9;border:1px solid #dfc58e;
+ box-shadow:0 10px 30px #4b172d13;
 }
-.memory-list{
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:12px;text-align:left;margin:25px auto;max-width:650px;
+.cards{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;max-width:690px;margin:25px auto;text-align:left;
 }
-.memory{
-  background:#fff9f2b8;border:1px solid #ead7d0;
-  padding:18px;border-radius:12px;line-height:1.7;
+.card{
+ padding:18px;border:1px solid #e2cbd0;
+ background:#fffaf2d9;border-radius:5px;
+ transition:.3s;
 }
-.memory b{font-family:"Cormorant Garamond";font-size:22px}
-.heart{color:#ad4d6b;animation:pulse 1.5s infinite;display:inline-block}
-@keyframes pulse{50%{transform:scale(1.3)}}
-.navbar{
-  position:fixed;bottom:15px;left:50%;transform:translateX(-50%);
-  z-index:25;display:flex;align-items:center;gap:14px;
-  background:#fff9f0e8;border:1px solid #e6c998;
-  padding:9px;border-radius:50px;box-shadow:0 5px 25px #70374b20;
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #4b172d16}
+.card b{font-family:"Cormorant Garamond";font-size:23px;color:var(--wine)}
+.card p{font-size:12px;margin:5px 0 0}
+.reveals{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;max-width:650px;margin:25px auto;
 }
-.nav{padding:11px 17px;font-size:10px}
-#counter{font-size:11px;letter-spacing:2px;min-width:45px}
+.reveal{
+ border:1px solid #ddc58f;background:#fffaf2;
+ padding:20px;border-radius:5px;cursor:pointer;
+ transition:.3s;min-height:105px;
+}
+.reveal:hover{transform:translateY(-4px);box-shadow:0 10px 22px #4b172d16}
+.reveal strong{font-family:"Cormorant Garamond";font-size:23px}
+.reveal small{display:block;color:var(--muted);margin-top:7px}
+.reveal .hidden{display:none;font-size:13px;line-height:1.7;margin-top:10px}
+.reveal.open .hidden{display:block;animation:pageIn .5s both}
+.quiz{
+ max-width:560px;margin:25px auto;padding:27px;
+ border:1px solid #ddc58f;background:#fffaf2;
+ box-shadow:0 12px 32px #4b172d14;
+}
+.quiz-question{font-family:"Cormorant Garamond";font-size:27px}
+.quiz-option{
+ width:100%;text-align:left;margin:7px 0;padding:13px 15px;
+ background:white;color:var(--wine);border:1px solid #ead5d8;
+ border-radius:5px;transition:.25s;
+}
+.quiz-option:hover:not(:disabled){background:#f7e5e9;transform:translateX(4px)}
+.quiz-feedback{min-height:34px;font-size:12px;padding-top:10px}
+.timeline{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:25px auto}
+.timeline button{
+ border:1px solid var(--gold);background:#fffaf2;color:var(--wine);
+ border-radius:30px;padding:11px 15px;transition:.3s;
+}
+.timeline button.active,.timeline button:hover{background:var(--wine);color:white}
+.timeline-detail{max-width:600px;min-height:115px;margin:auto;padding:25px}
+.promise{
+ max-width:700px;margin:25px auto;padding:30px 25px;
+ background:linear-gradient(135deg,#fffaf2,#f8e8e9);
+ border:1px solid #ddc58f;box-shadow:0 14px 40px #4b172d15;
+}
+.promise-line{
+ opacity:0;transform:translateY(12px);
+ padding:13px 0;border-bottom:1px solid #d6b46c55;
+ animation:lineIn .7s forwards;
+}
+.promise-line:nth-of-type(1){animation-delay:.15s}
+.promise-line:nth-of-type(2){animation-delay:.3s}
+.promise-line:nth-of-type(3){animation-delay:.45s}
+.promise-line:nth-of-type(4){animation-delay:.6s}
+.promise-line:nth-of-type(5){animation-delay:.75s}
+@keyframes lineIn{to{opacity:1;transform:translateY(0)}}
+
+/* Envelope */
+.envelope-scene{
+ position:relative;width:min(350px,88vw);height:270px;
+ margin:45px auto 20px;perspective:1100px;
+}
 .envelope{
-  width:min(300px,85vw);height:190px;margin:35px auto;
-  background:#f1cbd5;border:1px solid #c9959f;
-  position:relative;cursor:pointer;box-shadow:0 12px 35px #70374b2c;
+ position:absolute;bottom:0;width:100%;height:195px;
+ background:linear-gradient(145deg,#eac1ca,#dca8b7);
+ border:1px solid #c88d9e;box-shadow:0 20px 40px #4b172d2a;
+ cursor:pointer;
 }
-.envelope:before{
-  content:"";position:absolute;inset:0;
-  background:#e4b4c2;clip-path:polygon(0 0,50% 58%,100% 0);
-  z-index:2;
+.env-back{
+ position:absolute;inset:0;
+ background:#e7bac5;
+ clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+}
+.env-front{
+ position:absolute;inset:0;z-index:5;
+ background:linear-gradient(140deg,#f0d0d5,#dfadba);
+ clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);
+}
+.env-flap{
+ position:absolute;top:0;left:0;width:100%;height:100%;
+ background:linear-gradient(140deg,#d9a4b4,#eac2cb);
+ clip-path:polygon(0 0,100% 0,50% 58%);
+ transform-origin:top;transition:transform 1s cubic-bezier(.2,.7,.2,1);
+ z-index:7;
 }
 .seal{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  z-index:3;background:#87334f;color:#fff;
-  width:42px;height:42px;border-radius:50%;
-  display:grid;place-items:center;font-size:20px;
+ position:absolute;z-index:9;top:52%;left:50%;
+ transform:translate(-50%,-50%);width:48px;height:48px;
+ border-radius:50%;display:grid;place-items:center;
+ color:#fff;background:radial-gradient(circle at 30% 30%,#b66a7e,#6c203d);
+ border:1px solid #e4c783;font-size:22px;
+ box-shadow:0 5px 15px #4b172d55;transition:.5s;
 }
 .letter{
-  display:none;text-align:left;background:#fff9f0;
-  padding:28px;margin:20px auto;max-width:620px;
-  border:1px solid #d6b66d;box-shadow:0 12px 35px #70374b20;
-  animation:pageIn .8s ease both;
+ position:absolute;left:7%;bottom:12px;width:86%;height:170px;
+ overflow:hidden;padding:18px 15px;background:#fffaf0;
+ border:1px solid #d6b46c;box-shadow:0 5px 16px #4b172d20;
+ transform:translateY(0);transition:
+ transform 1.25s cubic-bezier(.2,.8,.2,1),height 1s;
+ z-index:3;
 }
-.letter.open{display:block}
-.big-final{font-family:"Great Vibes";font-size:clamp(48px,10vw,90px);color:#963c5d}
-.spark{font-size:25px;display:inline-block;animation:twinkle 1.5s infinite alternate}
-@keyframes twinkle{to{transform:scale(1.5) rotate(15deg);opacity:.5}}
-@media(max-width:520px){
-  .photo-grid{gap:10px}
-  .photo{padding:6px 6px 20px}
-  .memory-list{grid-template-columns:1fr}
-  .page{padding-top:90px}
+.letter .teaser{font-family:"Great Vibes";font-size:32px;color:var(--rose)}
+.letter .full-letter{display:none;text-align:left}
+.envelope-scene.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope-scene.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+.envelope-scene.open .letter{
+ transform:translateY(-145px);height:310px;z-index:8;
+}
+.envelope-scene.open .letter .teaser{display:none}
+.envelope-scene.open .letter .full-letter{display:block;animation:pageIn .8s .5s both}
+.letter p{font-size:11px;line-height:1.65}
+.letter .script{font-size:35px;margin:0}
+.instruction{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.secret-lock{
+ display:grid;place-items:center;margin:25px auto;
+ width:100px;height:100px;border-radius:50%;
+ background:linear-gradient(145deg,#f5dce3,#fffaf2);
+ border:1px solid var(--gold);font-size:40px;
+ box-shadow:0 0 35px #d6b46c40;animation:heartBeat 2s infinite;
+}
+#secretMessage{display:none}
+#secretMessage.show{display:block;animation:pageIn .8s both}
+.final{
+ background:
+ radial-gradient(circle at 50% 25%,#a45a7544,transparent 35%),
+ linear-gradient(145deg,#321020,#5b2039,#351322);
+ color:#fff5e8;
+}
+.final h2,.final p,.final .eyebrow{color:#f4dfe3}
+.final .script,.final-title{color:#e8c783}
+.final-title{
+ font-family:"Great Vibes";font-size:clamp(58px,11vw,108px);
+ text-shadow:0 0 35px #d6b46c55;
+}
+.final-heart{font-size:38px;color:#e8c783;animation:heartBeat 1.6s infinite}
+#lightbox{
+ display:none;position:fixed;inset:0;z-index:300;
+ background:#21101cE8;align-items:center;justify-content:center;
+ padding:25px;backdrop-filter:blur(9px);
+}
+#lightbox.show{display:flex;animation:pageIn .25s both}
+#lightbox img{
+ max-width:95%;max-height:82vh;object-fit:contain;
+ border:8px solid #fffaf2;box-shadow:0 20px 55px #0008;
+}
+#lightbox button{
+ position:absolute;right:20px;top:20px;border:0;
+ width:42px;height:42px;border-radius:50%;
+ background:#fffaf2;color:var(--wine);font-size:22px;
+}
+.firework{
+ position:fixed;z-index:250;pointer-events:none;
+ width:7px;height:7px;border-radius:50%;
+ animation:burst 1.6s ease-out forwards;
+}
+@keyframes burst{
+ from{opacity:1;transform:translate(0,0) scale(1)}
+ to{opacity:0;transform:translate(var(--x),var(--y)) scale(.1)}
+}
+.navbar{
+ position:fixed;bottom:13px;left:50%;transform:translateX(-50%);
+ z-index:120;display:flex;align-items:center;gap:12px;
+ border:1px solid #d6b46c;background:#fffaf0ed;
+ border-radius:50px;padding:9px 12px;
+ box-shadow:0 8px 25px #4b172d20;backdrop-filter:blur(12px);
+}
+.nav{
+ border:0;border-radius:30px;padding:10px 15px;
+ background:var(--wine);color:white;font-size:9px;letter-spacing:1px;
+}
+#counter{font-size:10px;letter-spacing:1px;min-width:42px;text-align:center}
+@media(max-width:540px){
+ .page{padding:85px 15px 105px}
+ .photo-grid{gap:11px}
+ .photo{padding:6px 6px 20px}
+ .photo span{font-size:18px}
+ .cards,.reveals{grid-template-columns:1fr}
+ .envelope-scene.open .letter{transform:translateY(-140px);height:300px}
+ .navbar{gap:7px}
+ .nav{padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
+
 <body>
 <div id="progress"></div>
-<button id="musicBtn" onclick="toggleMusic()">♫ Music</button>
-<audio id="backgroundMusic" loop preload="auto">
-  <source src="assets/kho-gaye-hum-kahan.mp3" type="audio/mpeg">
-</audio>
-<div class="ambient" id="ambient"></div>
+<div id="ambient"></div>
+<div id="sparkles"></div>
 
-<!-- 1 -->
-<section class="page active" id="page0">
+<audio id="music" loop preload="auto">
+ <source src="assets/kho-gaye-hum-kahan.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" onclick="toggleMusic()">♫ Music</button>
+
+<!-- 1: COVER -->
+<section class="page hero active" id="page0">
 <div class="inner">
-<div class="eyebrow">A little something for my favourite person</div>
-<div class="script">My dearest Iffu</div>
-<div class="gold-line"></div>
-<h1>Our story is my favourite story.</h1>
-<p>One year. A thousand memories. Countless reasons to choose you again.</p>
-<div style="font-size:28px;margin:25px"><span class="spark">✧</span> <span class="heart">♥</span> <span class="spark">✧</span></div>
-<button class="primary" onclick="enterStory()">ENTER OUR STORY ♥</button>
-<p class="eyebrow" style="margin-top:25px">A journey through our 2026</p>
+ <div class="eyebrow">A little world, made just for you</div>
+ <div class="hero-orbit"><span class="hero-heart">♥</span></div>
+ <div class="script">My dearest Iffu</div>
+ <h1>Our story is my favourite place.</h1>
+ <div class="gold-rule"></div>
+ <p>One year. A thousand memories. And a million little reasons to choose you all over again.</p>
+ <button class="btn" onclick="enterStory()">ENTER OUR STORY ♡</button>
+ <p class="eyebrow" style="margin-top:28px">A love letter to our 2026</p>
 </div>
 </section>
 
-<!-- 2 -->
-<section class="page" id="page1"><div class="inner">
-<div class="eyebrow">Chapter one · The year that was ours</div>
-<div class="script">A year of us</div>
-<h2>2026, through my eyes.</h2>
-<p>Some years pass by. Some years leave a little magic behind. This one gave me memories with you that I wish I could relive a thousand times.</p>
-<div class="photo-grid">
-<div class="photo" style="--tilt:-3deg"><img src="assets/photo1.jpg" alt="Our memory"><span>One of my favourites</span></div>
-<div class="photo" style="--tilt:3deg"><img src="assets/photo2.jpg" alt="Our memory"><span>Just us ♥</span></div>
+<!-- 2: MEMORIES -->
+<section class="page" id="page1">
+<div class="inner">
+ <div class="eyebrow">Chapter 01 · The year that was ours</div>
+ <div class="script">A year of us</div>
+ <h2>2026, through my eyes.</h2>
+ <p>Some years pass by. Some years leave a little magic behind. This one gave me moments with you that I wish I could pause and live again.</p>
+ <div class="photo-grid">
+  <div class="photo" style="--tilt:-3deg" onclick="zoom(this)"><img src="assets/photo1.jpg" alt="Our memory"><span>One of my favourites ♡</span></div>
+  <div class="photo" style="--tilt:3deg" onclick="zoom(this)"><img src="assets/photo2.jpg" alt="Our memory"><span>Just us, being us</span></div>
+ </div>
+ <div class="note">The best parts of the year weren't dates on a calendar. They were the moments I got to share with you.</div>
 </div>
-</div></section>
+</section>
 
-<!-- 3 -->
-<section class="page" id="page2"><div class="inner">
-<div class="eyebrow">Chapter two · Little dates, big feelings</div>
-<div class="script">Our little dates</div>
-<h2>Every table felt special with you.</h2>
-<p>It was never just about the food or the place. It was the conversations, the laughter, and having you across the table.</p>
-<div class="photo-grid">
-<div class="photo" style="--tilt:2deg"><img src="assets/restaurant1.jpg" alt="Restaurant memory"><span>Good food, better company</span></div>
-<div class="photo" style="--tilt:-2deg"><img src="assets/restaurant2.jpg" alt="Restaurant memory"><span>My favourite date</span></div>
+<!-- 3: DATES -->
+<section class="page" id="page2">
+<div class="inner">
+ <div class="eyebrow">Chapter 02 · Little dates, big feelings</div>
+ <div class="script">Our little dates</div>
+ <h2>Every table felt special with you.</h2>
+ <p>It was never just about the food or the place. It was the conversations, the laughter and having you across the table.</p>
+ <div class="photo-grid">
+  <div class="photo" style="--tilt:2deg" onclick="zoom(this)"><img src="assets/restaurant1.jpg" alt="Date memory"><span>Good food, better company</span></div>
+  <div class="photo" style="--tilt:-2deg" onclick="zoom(this)"><img src="assets/restaurant2.jpg" alt="Date memory"><span>My favourite date</span></div>
+ </div>
+ <div class="script" style="font-size:35px">I'd choose this seat again and again.</div>
 </div>
-</div></section>
+</section>
 
-<!-- 4 -->
-<section class="page" id="page3"><div class="inner">
-<div class="eyebrow">Chapter three · The nights we remember</div>
-<div class="script">Our party nights</div>
-<h2>More laughter, more dancing, more us.</h2>
-<p>All those little moments of letting go, dressing up, laughing too loudly and making memories worth keeping.</p>
-<div class="photo-grid">
-<div class="photo" style="--tilt:-3deg"><img src="assets/party1.jpg" alt="Party memory"><span>Our kind of night</span></div>
-<div class="photo" style="--tilt:3deg"><img src="assets/party2.jpg" alt="Party memory"><span>Never a dull moment</span></div>
+<!-- 4: PARTY -->
+<section class="page" id="page3">
+<div class="inner">
+ <div class="eyebrow">Chapter 03 · The nights we remember</div>
+ <div class="script">Our party nights</div>
+ <h2>More laughter, more dancing, more us.</h2>
+ <p>Getting dressed up, letting go, laughing too loudly and making memories worth keeping.</p>
+ <div class="photo-grid">
+  <div class="photo" style="--tilt:-3deg" onclick="zoom(this)"><img src="assets/party1.jpg" alt="Party memory"><span>Our kind of night</span></div>
+  <div class="photo" style="--tilt:3deg" onclick="zoom(this)"><img src="assets/party2.jpg" alt="Party memory"><span>Never a dull moment</span></div>
+ </div>
 </div>
-</div></section>
+</section>
 
-<!-- 5 -->
-<section class="page" id="page4"><div class="inner">
-<div class="eyebrow">Chapter four · Places and memories</div>
-<div class="script">Somewhere with you</div>
-<h2>Every journey is better together.</h2>
-<p>New places, beautiful views and those tiny in-between moments. My favourite destination will always be wherever I get to be with you.</p>
-<div class="photo-grid">
-<div class="photo" style="--tilt:3deg"><img src="assets/trip1.jpg" alt="Travel memory"><span>Our little adventure</span></div>
-<div class="photo" style="--tilt:-3deg"><img src="assets/trip2.jpg" alt="Travel memory"><span>Take me back</span></div>
+<!-- 5: TRAVEL -->
+<section class="page" id="page4">
+<div class="inner">
+ <div class="eyebrow">Chapter 04 · Places and memories</div>
+ <div class="script">Somewhere with you</div>
+ <h2>Every journey is better together.</h2>
+ <p>New places, beautiful views and the tiny in-between moments. My favourite destination will always be wherever I get to make memories with you.</p>
+ <div class="photo-grid">
+  <div class="photo" style="--tilt:3deg" onclick="zoom(this)"><img src="assets/trip1.jpg" alt="Travel memory"><span>Our little adventure</span></div>
+  <div class="photo" style="--tilt:-3deg" onclick="zoom(this)"><img src="assets/trip2.jpg" alt="Travel memory"><span>Take me back</span></div>
+ </div>
 </div>
-</div></section>
+</section>
 
-<!-- 6 -->
-<section class="page" id="page5"><div class="inner">
-<div class="eyebrow">Chapter five · The ordinary magic</div>
-<div class="script">Little things</div>
-<h2>The moments I hold closest.</h2>
-<p>Not every favourite memory needs a grand occasion. Sometimes it's just a smile, a silly joke, a look, or a moment that belongs only to us.</p>
-<div class="photo-grid">
-<div class="photo" style="--tilt:-2deg"><img src="assets/little1.jpg" alt="Little memory"><span>A moment to keep</span></div>
-<div class="photo" style="--tilt:2deg"><img src="assets/little2.jpg" alt="Little memory"><span>My happy place</span></div>
+<!-- 6: LITTLE MOMENTS -->
+<section class="page" id="page5">
+<div class="inner">
+ <div class="eyebrow">Chapter 05 · The ordinary magic</div>
+ <div class="script">Little things</div>
+ <h2>The moments I hold closest.</h2>
+ <p>Not every favourite memory needs a grand occasion. Sometimes it's just a smile, a silly joke, a look or a moment that belongs only to us.</p>
+ <div class="photo-grid">
+  <div class="photo" style="--tilt:-2deg" onclick="zoom(this)"><img src="assets/little1.jpg" alt="Little memory"><span>A moment to keep</span></div>
+  <div class="photo" style="--tilt:2deg" onclick="zoom(this)"><img src="assets/little2.jpg" alt="Little memory"><span>My happy place</span></div>
+ </div>
+ <div class="note">The little things are never little when they're with the right person. ♡</div>
 </div>
-</div></section>
+</section>
 
-<!-- 7 -->
-<section class="page" id="page6"><div class="inner">
-<div class="eyebrow">Chapter six · A little appreciation</div>
-<div class="script">Things I adore</div>
-<h2>Ten things I love about you.</h2>
-<div class="memory-list">
-<div class="memory"><b>01. Your smile</b><br>It makes ordinary days feel brighter.</div>
-<div class="memory"><b>02. Your laugh</b><br>My favourite sound, always.</div>
-<div class="memory"><b>03. Your heart</b><br>The kindness you carry.</div>
-<div class="memory"><b>04. Your strength</b><br>The way you keep going.</div>
-<div class="memory"><b>05. Your little ways</b><br>All the things that make you you.</div>
-<div class="memory"><b>06. Your warmth</b><br>You make things feel like home.</div>
-<div class="memory"><b>07. Your honesty</b><br>I love how real you are.</div>
-<div class="memory"><b>08. Your dreams</b><br>I love seeing you grow.</div>
-<div class="memory"><b>09. Your presence</b><br>Even silence feels lovely with you.</div>
-<div class="memory"><b>10. Simply you</b><br>There is nobody else I'd rather choose.</div>
+<!-- 7: APPRECIATION -->
+<section class="page" id="page6">
+<div class="inner">
+ <div class="eyebrow">Chapter 06 · A little appreciation</div>
+ <div class="script">Things I adore</div>
+ <h2>Ten things I love about you.</h2>
+ <p>And ten is nowhere near enough.</p>
+ <div class="cards">
+  <div class="card"><b>01. Your smile</b><p>It makes ordinary days brighter.</p></div>
+  <div class="card"><b>02. Your laugh</b><p>One of my favourite sounds.</p></div>
+  <div class="card"><b>03. Your heart</b><p>The kindness you carry.</p></div>
+  <div class="card"><b>04. Your strength</b><p>The way you keep going.</p></div>
+  <div class="card"><b>05. Your little ways</b><p>All the things that make you you.</p></div>
+  <div class="card"><b>06. Your warmth</b><p>You make things feel like home.</p></div>
+  <div class="card"><b>07. Your honesty</b><p>I love how real you are.</p></div>
+  <div class="card"><b>08. Your dreams</b><p>I love seeing you grow.</p></div>
+  <div class="card"><b>09. Your presence</b><p>Even silence feels lovely.</p></div>
+  <div class="card"><b>10. Simply you</b><p>There is nobody else I'd rather choose.</p></div>
+ </div>
 </div>
-</div></section>
+</section>
 
-<!-- 8 -->
-<section class="page" id="page7"><div class="inner">
-<div class="eyebrow">Chapter seven · Something from my heart</div>
-<div class="script">A letter for you</div>
-<h2>There's something I want you to read.</h2>
-<p>Tap the envelope, Iffu. It's all yours.</p>
-<div class="envelope" onclick="openLetter()"><div class="seal">♥</div></div>
-<div class="eyebrow">Made with all my love</div>
-<div class="letter" id="letter">
-<div class="script" style="font-size:42px">My Iffu,</div>
-<p>As this year comes to an end, I keep thinking about all the little pieces of life we've shared. The laughter, the adventures, the quiet moments, and everything in between.</p>
-<p>Thank you for being part of my days and for making so many of them unforgettable. I may not always find the perfect words, but I hope you never doubt how much you mean to me.</p>
-<p>Whatever the next year brings, I want us to keep growing, learning, laughing, and finding our way through it together.</p>
-<p>Here's to more memories, more adventures, and a thousand more little reasons to smile.</p>
-<div class="script" style="font-size:40px">Always yours ♥</div>
+<!-- 8: HIDDEN NOTES -->
+<section class="page" id="page7">
+<div class="inner">
+ <div class="eyebrow">Chapter 07 · Little things I want you to know</div>
+ <div class="script">Tiny love notes</div>
+ <h2>Tap a heart. Find a little reminder.</h2>
+ <p>Some things deserve to be said more than once.</p>
+ <div class="reveals">
+  <div class="reveal" onclick="this.classList.toggle('open')"><strong>♡ A reminder</strong><small>Tap to open</small><div class="hidden">You are so much more capable than you sometimes give yourself credit for.</div></div>
+  <div class="reveal" onclick="this.classList.toggle('open')"><strong>♡ On hard days</strong><small>Tap to open</small><div class="hidden">You don't need to have everything figured out today. One step at a time.</div></div>
+  <div class="reveal" onclick="this.classList.toggle('open')"><strong>♡ My favourite</strong><small>Tap to open</small><div class="hidden">I hope you know how much happiness your presence brings into my life.</div></div>
+  <div class="reveal" onclick="this.classList.toggle('open')"><strong>♡ A promise</strong><small>Tap to open</small><div class="hidden">I want to keep showing up, listening, learning and growing alongside you.</div></div>
+ </div>
 </div>
-</div></section>
+</section>
 
-<!-- 9 -->
-<section class="page" id="page8"><div class="inner">
-<div class="eyebrow">Chapter eight · A promise</div>
-<div class="script">On the difficult days</div>
-<h2>You never have to be perfect.</h2>
-<div class="note">
-<p>You don't have to have everything figured out. You don't have to be happy every day. You don't have to carry every worry alone.</p>
-<p>On the days when life feels heavy, I hope you remember that you are loved, valued and appreciated — exactly as you are.</p>
-<p>Let's be patient with each other, celebrate the good days and hold each other close through the difficult ones.</p>
-<div class="script" style="font-size:38px">I'm on your team. ♥</div>
+<!-- 9: QUIZ -->
+<section class="page" id="page8">
+<div class="inner">
+ <div class="eyebrow">Chapter 08 · A little game</div>
+ <div class="script">Remember when?</div>
+ <h2>How well do you remember our story?</h2>
+ <p>A tiny quiz, just for fun. No wrong answers in love. ♡</p>
+ <div class="quiz">
+  <div class="quiz-question" id="question">Ready for a little trip down memory lane?</div>
+  <div id="options"></div>
+  <div class="quiz-feedback" id="feedback">Press play when you're ready.</div>
+  <button class="btn" id="quizStart" onclick="startQuiz()">LET'S PLAY ♡</button>
+ </div>
 </div>
-</div></section>
+</section>
 
-<!-- 10 -->
-<section class="page" id="page9"><div class="inner">
-<div class="eyebrow">A new chapter begins</div>
-<div class="script">Happy New Year</div>
-<h1 class="big-final">2027, with you.</h1>
-<div style="font-size:34px;margin:25px">✧ ✨ ♥ ✨ ✧</div>
-<h2>To my favourite person, Iffu.</h2>
-<p>May this year bring you happiness, courage, beautiful surprises and everything your heart has been wishing for.</p>
-<p>And may we keep making memories that turn into stories we tell with the biggest smiles.</p>
-<div class="gold-line"></div>
-<div class="script">Here's to us. Always.</div>
-<p style="font-size:25px">♥ ♥ ♥</p>
-<p class="eyebrow">The best is still ahead of us.</p>
-</div></section>
+<!-- 10: LETTER -->
+<section class="page" id="page9">
+<div class="inner">
+ <div class="eyebrow">Chapter 09 · Something from my heart</div>
+ <div class="script">A letter for you</div>
+ <h2>There's something I want you to read.</h2>
+ <p>Tap the envelope, Iffu. It's all yours.</p>
+ <div class="envelope-scene" id="envelopeScene" onclick="openEnvelope()">
+  <div class="envelope">
+   <div class="env-back"></div>
+   <div class="letter">
+    <div class="teaser">For my Iffu ♡</div>
+    <div class="full-letter">
+     <div class="script">My Iffu,</div>
+     <p>As this year comes to an end, I keep thinking about all the little pieces of life we've shared. The laughter, the adventures, the quiet moments and everything in between.</p>
+     <p>Thank you for being part of my days and for making so many of them unforgettable. I may not always find the perfect words, but I hope you never doubt how much you mean to me.</p>
+     <p>Whatever the next year brings, I want us to keep growing, learning, laughing and finding our way through it together.</p>
+     <p>Here's to more memories, more adventures and a thousand more little reasons to smile.</p>
+     <div class="script" style="font-size:35px">Always yours ♥</div>
+    </div>
+   </div>
+   <div class="env-flap"></div>
+   <div class="env-front"></div>
+   <div class="seal">♥</div>
+  </div>
+ </div>
+ <div class="instruction" id="letterHint">TAP THE ENVELOPE TO OPEN YOUR LETTER</div>
+</div>
+</section>
+
+<!-- 11: REASSURANCE -->
+<section class="page" id="page10">
+<div class="inner">
+ <div class="eyebrow">Chapter 10 · A promise I want you to remember</div>
+ <div class="script">On the difficult days</div>
+ <h2>You don't have to face everything alone.</h2>
+ <div class="promise">
+  <p>My Iffu, I know life won't always be easy. There will be days when things don't go as planned, when you feel overwhelmed, when you question yourself or when you simply don't have the energy to be okay.</p>
+  <p>On those days, I want you to remember a few things:</p>
+  <div class="promise-line">♡ You don't have to pretend to be happy around me.</div>
+  <div class="promise-line">♡ You can tell me what's wrong, or say nothing at all. I'll listen.</div>
+  <div class="promise-line">♡ I'll celebrate your smallest wins and remind you of your strength when you forget.</div>
+  <div class="promise-line">♡ When things get difficult, I want to face them with you, not leave you to face them alone.</div>
+  <div class="promise-line">♡ You deserve patience, kindness, reassurance and love — even on the days you struggle to give those things to yourself.</div>
+  <div class="gold-rule"></div>
+  <div class="script" style="font-size:43px">I'm here. Always on your team.</div>
+  <p>You don't have to have it all figured out. We'll take things one day at a time, together. I believe in you, and I'll keep reminding you until you believe it too.</p>
+ </div>
+</div>
+</section>
+
+<!-- 12: NEW YEAR FINALE -->
+<section class="page final" id="page11">
+<div class="inner">
+ <div class="eyebrow">And now, a new chapter begins</div>
+ <div class="script">Happy New Year</div>
+ <div class="final-title">2027, with you.</div>
+ <div style="font-size:35px;margin:25px">✧ ✨ ♥ ✨ ✧</div>
+ <h2>To my favourite person, Iffu.</h2>
+ <p>May this year bring you happiness, courage, beautiful surprises and everything your heart has been wishing for.</p>
+ <p>May we keep making memories, finding new adventures and choosing each other through every season of life.</p>
+ <div class="gold-rule"></div>
+ <div class="script">Here's to us. Always.</div>
+ <div class="final-heart">♥</div>
+ <button class="btn" onclick="unlockSecret()">ONE LAST LITTLE SURPRISE ♡</button>
+ <div id="secretMessage">
+  <div class="gold-rule"></div>
+  <div class="script" style="font-size:45px">If I had to do it all again...</div>
+  <h2>I'd still choose you.</h2>
+  <p>In every version of this story, in every new year, in every little beginning — I'd find my way back to you.</p>
+  <div class="final-heart">♥</div>
+ </div>
+ <p class="eyebrow" style="margin-top:28px">Made with all my love · 2027</p>
+</div>
+</section>
 
 <div class="navbar">
-<button class="nav" onclick="changePage(-1)">← BACK</button>
-<span id="counter">1 / 10</span>
-<button class="nav" onclick="changePage(1)">NEXT →</button>
+ <button class="nav" onclick="move(-1)">← BACK</button>
+ <span id="counter">1 / 12</span>
+ <button class="nav" onclick="move(1)">NEXT →</button>
+</div>
+
+<div id="lightbox" onclick="closeZoom()">
+ <button aria-label="Close image">×</button>
+ <img id="zoomed" src="" alt="Memory">
 </div>
 
 <script>
+const music=document.getElementById("music");
 let current=0;
-const total=10;
-const music=document.getElementById("backgroundMusic");
-let musicStarted=false;
+const total=12;
+let quizIndex=0,score=0;
 
 function enterStory(){
-  if(!musicStarted){
-    music.volume=.65;
-    music.play().then(()=>{musicStarted=true;updateMusicButton()})
-      .catch(()=>{document.getElementById("musicBtn").textContent="♫ Tap for music"});
-  }
-  goTo(1);
+ music.volume=.65;
+ music.play().then(updateMusic).catch(()=>{
+  document.getElementById("musicBtn").textContent="♫ TAP FOR MUSIC";
+ });
+ goTo(1);
 }
-function goTo(n){
-  current=Math.max(0,Math.min(total-1,n));
-  document.querySelectorAll(".page").forEach((p,i)=>p.classList.toggle("active",i===current));
-  document.getElementById("counter").textContent=(current+1)+" / "+total;
-  document.getElementById("progress").style.width=((current+1)/total*100)+"%";
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-function changePage(direction){goTo(current+direction)}
-function updateMusicButton(){
-  document.getElementById("musicBtn").textContent=music.paused?"♫ Play music":"♫ Music on";
+function updateMusic(){
+ document.getElementById("musicBtn").textContent=music.paused?"♫ PLAY MUSIC":"♫ MUSIC ON";
 }
 function toggleMusic(){
-  if(music.paused){
-    music.play().then(updateMusicButton).catch(updateMusicButton);
-  }else{
-    music.pause();updateMusicButton();
-  }
+ if(music.paused)music.play().then(updateMusic).catch(updateMusic);
+ else{music.pause();updateMusic()}
 }
-function openLetter(){
-  document.getElementById("letter").classList.toggle("open");
+music.addEventListener("play",updateMusic);
+music.addEventListener("pause",updateMusic);
+
+function goTo(n){
+ current=Math.max(0,Math.min(total-1,n));
+ document.querySelectorAll(".page").forEach((p,i)=>p.classList.toggle("active",i===current));
+ document.getElementById("counter").textContent=(current+1)+" / "+total;
+ document.getElementById("progress").style.width=((current+1)/total*100)+"%";
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(current===total-1)fireworks();
+}
+function move(d){goTo(current+d)}
+
+function zoom(card){
+ const img=card.querySelector("img");
+ document.getElementById("zoomed").src=img.src;
+ document.getElementById("lightbox").classList.add("show");
+}
+function closeZoom(){document.getElementById("lightbox").classList.remove("show")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeZoom()});
+
+function openEnvelope(){
+ const scene=document.getElementById("envelopeScene");
+ if(scene.classList.contains("open"))return;
+ scene.classList.add("open");
+ document.getElementById("letterHint").textContent="YOUR LETTER IS OPEN. TAKE YOUR TIME ♡";
+}
+
+const questions=[
+ {q:"What makes our memories special?",a:["The places","The food","The moments we share","The photographs"],correct:2},
+ {q:"What's my favourite kind of adventure?",a:["A solo trip","A new place with you","Staying busy","A shopping trip"],correct:1},
+ {q:"What do I want more of in 2027?",a:["More work","More screens","More memories with you","More sleep"],correct:2}
+];
+function startQuiz(){
+ quizIndex=0;score=0;
+ document.getElementById("quizStart").style.display="none";
+ showQuestion();
+}
+function showQuestion(){
+ if(quizIndex>=questions.length){
+  document.getElementById("question").textContent="You finished our little quiz!";
+  document.getElementById("options").innerHTML="";
+  document.getElementById("feedback").textContent=
+   "You got "+score+" out of "+questions.length+" — but the best answer is always more memories together. ♥";
+  const b=document.getElementById("quizStart");
+  b.style.display="inline-block";b.textContent="PLAY AGAIN";
+  return;
+ }
+ const q=questions[quizIndex];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").textContent="Question "+(quizIndex+1)+" of "+questions.length;
+ const area=document.getElementById("options");area.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement("button");
+  b.className="quiz-option";b.textContent=answer;
+  b.onclick=()=>answerQuestion(i);
+  area.appendChild(b);
+ });
+}
+function answerQuestion(i){
+ const q=questions[quizIndex];
+ if(i===q.correct)score++;
+ document.getElementById("feedback").textContent=
+  i===q.correct?"That's the one! You know us. ♥":"Aww, that's okay. The memories are still ours. ♡";
+ document.querySelectorAll(".quiz-option").forEach(b=>b.disabled=true);
+ setTimeout(()=>{quizIndex++;showQuestion()},1100);
+}
+function unlockSecret(){
+ document.getElementById("secretMessage").classList.add("show");
+ fireworks();
+}
+function fireworks(){
+ for(let burst=0;burst<4;burst++){
+  setTimeout(()=>{
+   const cx=15+Math.random()*70,cy=15+Math.random()*40;
+   for(let i=0;i<22;i++){
+    const dot=document.createElement("span");
+    dot.className="firework";
+    const angle=Math.PI*2*i/22,dist=40+Math.random()*90;
+    dot.style.left=cx+"vw";dot.style.top=cy+"vh";
+    dot.style.setProperty("--x",Math.cos(angle)*dist+"px");
+    dot.style.setProperty("--y",Math.sin(angle)*dist+"px");
+    dot.style.background=i%2?"#e8c783":"#d87998";
+    document.body.appendChild(dot);
+    setTimeout(()=>dot.remove(),1700);
+   }
+  },burst*320);
+ }
 }
 const ambient=document.getElementById("ambient");
-for(let i=0;i<24;i++){
-  const el=document.createElement("span");
-  el.className="float";
-  el.textContent=["♥","♡","✧","✦"][i%4];
-  el.style.left=Math.random()*100+"%";
-  el.style.animationDuration=(9+Math.random()*13)+"s";
-  el.style.animationDelay=(-Math.random()*18)+"s";
-  el.style.fontSize=(12+Math.random()*22)+"px";
-  ambient.appendChild(el);
+for(let i=0;i<27;i++){
+ const p=document.createElement("span");
+ p.className="pet";p.textContent=["✧","♡","❀","♥"][i%4];
+ p.style.left=Math.random()*100+"%";
+ p.style.animationDuration=(11+Math.random()*14)+"s";
+ p.style.animationDelay=(-Math.random()*20)+"s";
+ p.style.fontSize=(12+Math.random()*20)+"px";
+ ambient.appendChild(p);
 }
-music.addEventListener("play",updateMusicButton);
-music.addEventListener("pause",updateMusicButton);
+const sparkles=document.getElementById("sparkles");
+for(let i=0;i<28;i++){
+ const s=document.createElement("span");s.className="twinkle";
+ s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*3+"s";
+ sparkles.appendChild(s);
+}
 </script>
 </body>
 </html>
